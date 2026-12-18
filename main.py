@@ -1,11 +1,9 @@
 from fastapi import FastAPI
 from model.model import Trace as trace
-from langfuse import client
+from langfuse import get_client
 import os
 
-client = get_client(base_url=os.getenv("LANGFUSE_BASE_URL"), 
-                    public_key=os.getenv("LANGFUSE_PUBLIC_KEY"), 
-                    secret_key=os.getenv("LANGFUSE_SECRET_KEY"))
+client = get_client()
 
 app=FastAPI()
 
