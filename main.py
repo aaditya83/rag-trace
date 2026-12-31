@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from model.model import EmbeddingTrace,PDFExtractionTrace,PDFProcessingTrace,FAISSIndexTrace,QueryEmbeddingTrace,FAISSSearchTrace,RelevanceEvaluationTrace,ResponseGenerationTrace,AnswerEvaluationTrace
+from model.model import EmbeddingTrace,PDFExtractionTrace,PDFProcessingTrace,QueryEmbeddingTrace,FAISSSearchTrace,RelevanceEvaluationTrace,ResponseGenerationTrace,AnswerEvaluationTrace
 from langfuse import get_client
 import os
 
