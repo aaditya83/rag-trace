@@ -1,7 +1,5 @@
 from fastapi import FastAPI
-from model.model import Trace as trace,EmbeddingTrace,PDFExtractionTrace,PDFProcessingTrace,
-FAISSIndexTrace,QueryEmbeddingTrace,FAISSSearchTrace,RelevanceEvaluationTrace,ResponseGenerationTrace,
-AnswerEvaluationTrace
+from model.model import EmbeddingTrace,PDFExtractionTrace,PDFProcessingTrace,FAISSIndexTrace,QueryEmbeddingTrace,FAISSSearchTrace,RelevanceEvaluationTrace,ResponseGenerationTrace,AnswerEvaluationTrace
 from langfuse import get_client
 import os
 
@@ -16,16 +14,6 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "healthy"}
-
-@app.post("/traces")
-def traces(data: trace):
-    with client.start_as_current_observation(
-        as_type="span",
-        name="PDF-RAG-Request",
-        input=data.question
-    ) as parent:
-        # Child functions will be called here
-        pass
 
 @app.post("/traces/embedding_extraction")
 def embedding_extraction(data: EmbeddingTrace):

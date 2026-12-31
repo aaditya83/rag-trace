@@ -1,10 +1,5 @@
 from pydantic import BaseModel
 
-class Trace(BaseModel):
-    question: str
-    answer: str
-    latency: float
-
 class PDFExtractionTrace(BaseModel):
     filename: str
     status: str
@@ -51,10 +46,3 @@ class ResponseGenerationTrace(BaseModel):
 class AnswerEvaluationTrace(BaseModel):
     correctness_score: float
     latency: float
-
-class RAGRequestTrace(BaseModel):
-    request_id: str
-    question: str
-    observations: list[dict]
-    status: str
-    total_latency: float
