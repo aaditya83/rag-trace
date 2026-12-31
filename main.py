@@ -26,12 +26,13 @@ def embedding_extraction(data: EmbeddingTrace):
     ) as trace:
         trace.update(
             output={
-                "embedding_dimensions": data.dim
+                "embedding_dimensions": data.embedding_dimensions
             },
             metadata={
                 "embedding_time_seconds": data.latency
             }
         )
+
     client.flush()
     return {"status": "success"}
 
